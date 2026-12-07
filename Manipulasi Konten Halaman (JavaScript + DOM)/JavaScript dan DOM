@@ -1,0 +1,30 @@
+const judul = document.getElementById("judul");
+const btnUbah = document.getElementById("btnUbah");
+const inputSks = document.getElementById("jumlahSks");
+const btnHitung = document.getElementById("btnHitung");
+const hasil = document.getElementById("hasil");
+
+const TARIF_SKS = 150000;
+let sudahDiubah = false;
+
+btnUbah.addEventListener("click", function () {
+  if (sudahDiubah) {
+    judul.textContent = "Selamat Datang di Universitas Zelani Indonesia";
+    sudahDiubah = false;
+  } else {
+    judul.textContent = "Penerimaan Mahasiswa Baru Tahun Akademik 2026/2027";
+    sudahDiubah = true;
+  }
+});
+
+function hitungBiaya() {
+  const sks = Number(inputSks.value);
+
+  if (isNaN(sks) || sks <= 0) {
+    hasil.textContent = "Masukkan jumlah SKS yang valid!";
+  } else {
+    hasil.textContent = "Estimasi Biaya: Rp " + (TARIF_SKS * sks);
+  }
+}
+
+btnHitung.addEventListener("click", hitungBiaya);
