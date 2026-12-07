@@ -1,0 +1,18 @@
+<div class="hero">
+  <div class="container">
+    <h1 id="judul">Selamat Datang di Universitas Zelani Indonesia</h1>
+    <p>Kami adalah perguruan tinggi yang berkomitmen mencetak lulusan yang berilmu, berkarakter, dan siap bersaing di dunia kerja.</p>
+    <button type="button" id="btnUbah" class="tombol">Ubah Teks Sambutan</button>
+  </div>
+</div>
+
+<h3>Simulasi Biaya Kuliah</h3>
+<p>Tarif biaya per SKS: <b>Rp 150.000</b></p>
+<div class="simulasi">
+  <input type="number" id="jumlahSks" placeholder="Masukkan jumlah SKS">
+  <button type="button" id="btnHitung" class="tombol">Hitung Total</button>
+</div>
+<p id="hasil"></p>
+
+
+<script src="script.js"></script>
