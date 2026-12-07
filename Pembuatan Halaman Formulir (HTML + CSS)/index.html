@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulir Pendaftaran - Universitas Zelani Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="index.html" class="logo">Universitas Zelani Indonesia</a>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="index.html#tentang">Tentang Kampus</a>
+      <a href="index.html#pendidikan">Pendidikan</a>
+      <a href="index.html#fasilitas">Fasilitas</a>
+      <a href="index.html#lokasi">Lokasi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <h1>Formulir Pendaftaran Mahasiswa Baru</h1>
+    <p>Silakan lengkapi data diri Anda dengan benar pada formulir di bawah ini.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <form action="#" method="post" class="kotak">
+      <h2>Biodata</h2>
+
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" name="nama" required>
+
+      <label for="tempat">Tempat Lahir</label>
+      <input type="text" id="tempat" name="tempat" required>
+
+      <label for="tanggal">Tanggal Lahir</label>
+      <input type="date" id="tanggal" name="tanggal" required>
+
+      <label>Jenis Kelamin</label>
+      <div class="radio">
+        <label><input type="radio" name="jk" value="Laki-laki" required> Laki-laki</label>
+        <label><input type="radio" name="jk" value="Perempuan"> Perempuan</label>
+      </div>
+
+      <label for="alamat">Alamat Lengkap</label>
+      <textarea id="alamat" name="alamat" rows="3" required></textarea>
+
+      <label for="foto">Pas Foto (JPG/PNG)</label>
+      <input type="file" id="foto" name="foto" accept="image/png, image/jpeg">
+
+      <h2>Pendidikan</h2>
+
+      <label for="sekolah">Asal Sekolah</label>
+      <input type="text" id="sekolah" name="sekolah" required>
+
+      <label for="prodi">Program Studi Pilihan</label>
+      <select id="prodi" name="prodi" required>
+        <option value="">-- Pilih program studi --</option>
+        <option>Teknik Informatika</option>
+        <option>Manajemen</option>
+        <option>Akuntansi</option>
+        <option>Pendidikan Bahasa Inggris</option>
+      </select>
+
+      <h2>Kontak</h2>
+
+      <label for="hp">Nomor HP</label>
+      <input type="tel" id="hp" name="hp" placeholder="081234567890" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <h2>Saran dan Pertanyaan</h2>
+
+      <textarea id="pesan" name="pesan" rows="4" maxlength="200" placeholder="Tulis saran atau pertanyaan (boleh dikosongkan)"></textarea>
+
+      <label class="setuju">
+        <input type="checkbox" required> Saya menyatakan data di atas sudah benar.
+      </label>
+
+      <div class="aksi">
+        <button type="submit" class="tombol">Kirim</button>
+        <button type="reset" class="tombol putih">Kosongkan</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>&copy; 2026 Universitas Zelani Indonesia</footer>
+
+</body>
+</html>
