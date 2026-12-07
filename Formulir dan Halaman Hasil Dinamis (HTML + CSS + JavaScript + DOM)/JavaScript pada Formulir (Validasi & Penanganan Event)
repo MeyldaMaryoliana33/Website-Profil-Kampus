@@ -1,0 +1,60 @@
+const form = document.getElementById("formDaftar");
+const panelForm = document.getElementById("panelForm");
+const panelSukses = document.getElementById("panelSukses");
+const panelData = document.getElementById("panelData");
+const inputFoto = document.getElementById("foto");
+const linkFile = document.getElementById("linkFile");
+
+const tanggalBatas = new Date();
+tanggalBatas.setFullYear(tanggalBatas.getFullYear() - 17);
+const batasIso = tanggalBatas.getFullYear() + "-" +
+  String(tanggalBatas.getMonth() + 1).padStart(2, "0") + "-" +
+  String(tanggalBatas.getDate()).padStart(2, "0");
+form.tanggal.max = batasIso;
+
+function cekData() {
+  const salah = {};
+  const nama = form.nama.value.trim();
+  const tempat = form.tempat.value.trim();
+  const tanggal = form.tanggal.value;
+  const alamat = form.alamat.value.trim();
+  const sekolah = form.sekolah.value.trim();
+  const prodi = form.prodi.value;
+  const hp = form.hp.value.trim();
+  const email = form.email.value.trim();
+
+  if (nama.length < 3) salah.nama = "Nama minimal 3 huruf.";
+  if (tempat === "") salah.tempat = "Tempat lahir wajib diisi.";
+  if (tanggal === "") salah.tanggal = "Tanggal lahir wajib diisi.";
+  else if (tanggal > batasIso) salah.tanggal = "Usia minimal 17 tahun.";
+  if (!form.jk.value) salah.jk = "Pilih jenis kelamin.";
+  if (alamat.length < 10) salah.alamat = "Alamat minimal 10 karakter.";
+  const file = inputFoto.files[0];
+  if (file && file.size > 2 * 1024 * 1024) salah.foto = "Ukuran foto maksimal 2 MB.";
+  if (sekolah === "") salah.sekolah = "Asal sekolah wajib diisi.";
+  if (prodi === "") salah.prodi = "Pilih program studi.";
+  if (!hp.startsWith("08") || hp.length < 10 || hp.length > 13 || isNaN(hp))
+    salah.hp = "Nomor HP harus diawali 08 dan terdiri dari 10-13 angka.";
+  if (!email.includes("@") || !email.includes("."))
+    salah.email = "Format email tidak valid (contoh: nama@email.com).";
+  if (!document.getElementById("setuju").checked)
+    salah.setuju = "Centang pernyataan terlebih dahulu.";
+  return salah;
+}
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.querySelectorAll(".error").forEach(function (el) { el.textContent = ""; });
+  const salah = cekData();
+  let pertama = null;
+  for (const kolom in salah) {
+    const err = document.getElementById("err-" + kolom);
+    err.textContent = salah[kolom];
+    if (!pertama) pertama = err;
+  }
+  if (pertama) {
+    pertama.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  tampilkanHasil();
+});
