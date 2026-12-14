@@ -1,3 +1,5 @@
+#JAVA SCRIPT
+
 var form = document.getElementById("formDaftar");
 var panelForm = document.getElementById("panelForm");
 var panelSukses = document.getElementById("panelSukses");
