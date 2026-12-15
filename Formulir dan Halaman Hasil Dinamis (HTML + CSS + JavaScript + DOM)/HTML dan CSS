@@ -1,5 +1,3 @@
-#HTML DAN CSS
-
 <div class="kotak" id="panelForm">
   <form id="formDaftar" novalidate>
     <h2>Biodata</h2>
